@@ -4,7 +4,8 @@ public class Tile
 {
     public int xCord;
     public int yCord;
-    public TileState state;
+    private TileState state;
+    private int value = 0;
 
     public static int defaultTileSize = 80;
 
@@ -13,5 +14,24 @@ public class Tile
         this.xCord = x;
         this.yCord = y;
         this.state = TileState.EMPTY;
+    }
+
+    public void setValue(int value)
+    {
+        if (value < 0 || value > 9)
+        {
+            return;
+        }
+        this.value = value;
+    }
+
+    public int getValue()
+    {
+        return value;
+    }
+
+    public TileState getState()
+    {
+        return state;
     }
 }

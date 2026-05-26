@@ -1,6 +1,7 @@
 package window;
 
 import Tiles.Tile;
+import Tiles.TileState;
 
 import javax.swing.*;
 import java.awt.*;
@@ -13,9 +14,12 @@ public class Window extends JFrame
     private int windowHeight;
     private Color backgroundColor;
     private List<List<Tile>> tiles;
+    private Font defaultFont ;
 
     private static int rowCount = 9;
     private static int colCount = 9;
+    private static int defaultFontSize = 64;
+
 
     public Window(String windowTitle)
     {
@@ -23,6 +27,8 @@ public class Window extends JFrame
         this.windowWidth = 800;
         this.windowHeight = 800;
         this.backgroundColor = new Color(24, 24, 24);
+
+        this.defaultFont = new Font("Courier", Font.BOLD, Window.defaultFontSize);
     }
 
 
@@ -36,7 +42,9 @@ public class Window extends JFrame
            List<Tile> tiles = new ArrayList<>();
            for (int i = 0; i < 9; i++)
            {
-                tiles.add(new Tile(i * Tile.defaultTileSize + xOffset, j * Tile.defaultTileSize + yOffset));
+               Tile tile = new Tile(i * Tile.defaultTileSize + xOffset, j * Tile.defaultTileSize + yOffset);
+               tile.setValue(i);
+               tiles.add(tile);
            }
            this.tiles.add(tiles);
         }
@@ -51,9 +59,11 @@ public class Window extends JFrame
         this.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         this.setTiles();
     }
+
     public void paint(Graphics g)
     {
         g.setColor(this.backgroundColor);
+        g.setFont(this.defaultFont);
         super.paint(g);
         for (List<Tile> rows : this.tiles)
         {
@@ -65,6 +75,15 @@ public class Window extends JFrame
 
                 g.setColor(Color.BLACK);
                 g.drawRect(rect.x, rect.y, rect.width, rect.height);
+
+                if (tile.getState() != TileState.FILLED)
+                {
+                    String text = Integer.toString(tile.getValue());
+                    FontMetrics fm = g.getFontMetrics();
+                    int xOffset = (rect.width  - fm.stringWidth(text)) / 2;
+                    int yOffset = (rect.height  - fm.getHeight()) / 2 + (int)(Tile.defaultTileSize / 1.2);
+                    g.drawString(text, rect.x + xOffset, rect.y + yOffset);
+                }
             }
         }
     }
