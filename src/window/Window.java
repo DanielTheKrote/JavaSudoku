@@ -1,6 +1,6 @@
 package window;
 
-import javax.swing.JFrame;
+import javax.swing.*;
 import java.awt.*;
 
 public class Window
@@ -24,5 +24,6 @@ public class Window
         this.frame.setBackground(this.backgroundColor);
         this.frame.setVisible(true);
         this.frame.setResizable(false);
+        this.frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
     }
 }
