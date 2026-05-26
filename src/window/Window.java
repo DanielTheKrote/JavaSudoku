@@ -3,16 +3,15 @@ package window;
 import javax.swing.*;
 import java.awt.*;
 
-public class Window
+public class Window extends JFrame
 {
-    private JFrame frame;
     private int windowWidth;
     private int windowHeight;
     private Color backgroundColor;
 
-    public Window()
+    public Window(String windowTitle)
     {
-        this.frame = new JFrame("Sudoku");
+        super(windowTitle);
         this.windowWidth = 800;
         this.windowHeight = 800;
         this.backgroundColor = new Color(24, 24, 24);
@@ -20,10 +19,17 @@ public class Window
 
     public void start()
     {
-        this.frame.setSize(this.windowWidth, this.windowHeight);
-        this.frame.setBackground(this.backgroundColor);
-        this.frame.setVisible(true);
-        this.frame.setResizable(false);
-        this.frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+        this.setSize(this.windowWidth, this.windowHeight);
+        this.setBackground(this.backgroundColor);
+        this.setVisible(true);
+        this.setResizable(false);
+        this.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+    }
+    public void paint(Graphics g)
+    {
+       super.paint(g);
+
+       g.drawRect(50, 50, 50, 50);
+
     }
 }
