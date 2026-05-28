@@ -84,18 +84,20 @@ public class Window extends JFrame
        this.addKeyListener(new KeyboardHandler(this));
     }
 
-    public void paint(Graphics g)
+    public void paint(Graphics graphics)
     {
+        Graphics2D g = (Graphics2D) graphics;
         g.setColor(this.backgroundColor);
         g.setFont(this.defaultFont);
+        g.setStroke(new BasicStroke(5));
         super.paint(g);
-        for (List<Tile> rows : this.tiles)
+        for (int j = 0; j < this.tiles.size(); j++)
         {
-            for (Tile tile : rows)
+            List<Tile> rows  = this.tiles.get(j);
+            for (int i = 0; i < rows.size(); i++)
             {
+                Tile tile = rows.get(i);
                 Rectangle rect = new Rectangle(tile.xCord, tile.yCord, Tile.defaultTileSize, Tile.defaultTileSize);
-                g.setColor(Color.LIGHT_GRAY);
-                g.fillRect(rect.x, rect.y, rect.width, rect.height);
 
                 g.setColor(Color.BLACK);
                 g.drawRect(rect.x, rect.y, rect.width, rect.height);
@@ -111,8 +113,8 @@ public class Window extends JFrame
                     g.drawString(text, rect.x + xOffset, rect.y + yOffset);
                 }
             }
-        }
 
+        }
         String currentTileText = "Tile Value: " + this.currentTileValue;
         g.drawString(currentTileText, 40, 60);
     }
