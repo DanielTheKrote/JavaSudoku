@@ -47,6 +47,13 @@ public class Window extends JFrame
            {
                Tile tile = new Tile(i * Tile.defaultTileSize + xOffset, j * Tile.defaultTileSize + yOffset);
                tile.setValue(i);
+
+               if (i == 2)
+               {
+                   tile.setState(TileState.LOCKED);
+                   tile.setValue(7);
+               }
+
                tiles.add(tile);
            }
            this.tiles.add(tiles);
@@ -93,12 +100,14 @@ public class Window extends JFrame
                 g.setColor(Color.BLACK);
                 g.drawRect(rect.x, rect.y, rect.width, rect.height);
 
-                if (tile.getState() == TileState.FILLED)
+                TileState state = tile.getState();
+                if (state != TileState.EMPTY)
                 {
                     String text = Integer.toString(tile.getValue());
                     FontMetrics fm = g.getFontMetrics();
                     int xOffset = (rect.width  - fm.stringWidth(text)) / 2;
                     int yOffset = (rect.height  - fm.getHeight()) / 2 + (int)(Tile.defaultTileSize / 1.2);
+                    g.setColor(state == TileState.LOCKED ? Color.RED : Color.BLACK);
                     g.drawString(text, rect.x + xOffset, rect.y + yOffset);
                 }
             }

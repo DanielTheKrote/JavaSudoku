@@ -4,4 +4,5 @@ public enum TileState
 {
     FILLED,
     EMPTY,
+    LOCKED,
 }

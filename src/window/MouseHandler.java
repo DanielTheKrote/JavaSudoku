@@ -26,6 +26,11 @@ public class MouseHandler implements MouseListener
             {
                 if (Tile.isPointInsideTile(e.getX(), e.getY(), tile))
                 {
+
+                    if (tile.getState() == TileState.LOCKED)
+                    {
+                        return;
+                    }
                     int buttonType = e.getButton();
                     int valueToSet = this.window.currentTileValue;
 
