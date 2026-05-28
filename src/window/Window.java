@@ -58,6 +58,13 @@ public class Window extends JFrame
         this.setResizable(false);
         this.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         this.setTiles();
+        this.setMouseListener();
+    }
+
+
+    public void setMouseListener()
+    {
+        this.addMouseListener(new MouseHandler(this.tiles, this));
     }
 
     public void paint(Graphics g)
@@ -76,7 +83,7 @@ public class Window extends JFrame
                 g.setColor(Color.BLACK);
                 g.drawRect(rect.x, rect.y, rect.width, rect.height);
 
-                if (tile.getState() != TileState.FILLED)
+                if (tile.getState() == TileState.FILLED)
                 {
                     String text = Integer.toString(tile.getValue());
                     FontMetrics fm = g.getFontMetrics();

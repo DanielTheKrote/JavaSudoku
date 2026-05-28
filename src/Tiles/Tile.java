@@ -9,6 +9,19 @@ public class Tile
 
     public static int defaultTileSize = 80;
 
+    public static boolean isPointInsideTile(int px, int py, Tile tile)
+    {
+        int rx = tile.xCord, ry = tile.yCord, rh = Tile.defaultTileSize, rw = Tile.defaultTileSize;
+        if (px >= rx &&
+            px <= rx + rw &&
+            py <= ry + rh &&
+            py >= ry)
+        {
+            return true;
+        }
+        return false;
+    }
+
     public Tile(int x, int y)
     {
         this.xCord = x;
@@ -33,5 +46,10 @@ public class Tile
     public TileState getState()
     {
         return state;
+    }
+
+    public void setState(TileState state)
+    {
+        this.state = state;
     }
 }
