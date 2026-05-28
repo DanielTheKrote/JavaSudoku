@@ -20,12 +20,15 @@ public class Window extends JFrame
     private static int colCount = 9;
     private static int defaultFontSize = 64;
 
+    public int currentTileValue = 0;
+
+
 
     public Window(String windowTitle)
     {
         super(windowTitle);
-        this.windowWidth = 800;
-        this.windowHeight = 800;
+        this.windowWidth = 900;
+        this.windowHeight = 900;
         this.backgroundColor = new Color(24, 24, 24);
 
         this.defaultFont = new Font("Courier", Font.BOLD, Window.defaultFontSize);
@@ -59,12 +62,19 @@ public class Window extends JFrame
         this.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         this.setTiles();
         this.setMouseListener();
+        this.setKeyboardHandler();
     }
 
 
     public void setMouseListener()
     {
+
         this.addMouseListener(new MouseHandler(this.tiles, this));
+    }
+
+    public void setKeyboardHandler()
+    {
+       this.addKeyListener(new KeyboardHandler(this));
     }
 
     public void paint(Graphics g)
@@ -93,5 +103,8 @@ public class Window extends JFrame
                 }
             }
         }
+
+        String currentTileText = "Tile Value: " + this.currentTileValue;
+        g.drawString(currentTileText, 40, 60);
     }
 }

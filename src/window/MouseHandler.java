@@ -26,10 +26,25 @@ public class MouseHandler implements MouseListener
             {
                 if (Tile.isPointInsideTile(e.getX(), e.getY(), tile))
                 {
-                    if (tile.getState() == TileState.EMPTY)
-                        tile.setState(TileState.FILLED);
+                    int buttonType = e.getButton();
+                    int valueToSet = this.window.currentTileValue;
 
-                    tile.setValue(0);
+                    if (buttonType == MouseEvent.BUTTON1)   // left click
+                    {
+                        if (tile.getState() == TileState.EMPTY)
+                        {
+                            tile.setState(TileState.FILLED);
+                        }
+                    }
+                    else if (buttonType == MouseEvent.BUTTON3) // right click
+                    {
+                        valueToSet = -1;
+                        if (tile.getState() == TileState.FILLED)
+                        {
+                            tile.setState(TileState.EMPTY);
+                        }
+                    }
+                    tile.setValue(valueToSet);
                     this.window.repaint();
                 }
             }
