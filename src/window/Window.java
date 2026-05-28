@@ -1,6 +1,7 @@
 package window;
 
 import Tiles.Tile;
+import Tiles.TileList;
 import Tiles.TileState;
 
 import javax.swing.*;
@@ -10,17 +11,17 @@ import java.util.List;
 
 public class Window extends JFrame
 {
-    private int windowWidth;
-    private int windowHeight;
     private Color backgroundColor;
     private List<List<Tile>> tiles;
     private Font defaultFont ;
 
-    private static int rowCount = 9;
-    private static int colCount = 9;
+    public static int windowWidth;
+    public static int windowHeight;
+    public static int rowCount = 9;
+    public static int colCount = 9;
     private static int defaultFontSize = 64;
 
-    public int currentTileValue = 0;
+    public int currentTileValue = 1;
 
 
 
@@ -37,27 +38,7 @@ public class Window extends JFrame
 
     public void setTiles()
     {
-        this.tiles = new ArrayList<>();
-        int xOffset = (this.windowWidth - Window.colCount * 80) / 2;
-        int yOffset = (this.windowHeight - Window.rowCount * 80) / 2;
-        for (int j = 0; j < 9; j ++)
-        {
-           List<Tile> tiles = new ArrayList<>();
-           for (int i = 0; i < 9; i++)
-           {
-               Tile tile = new Tile(i * Tile.defaultTileSize + xOffset, j * Tile.defaultTileSize + yOffset);
-               tile.setValue(i);
-
-               if (i == 2)
-               {
-                   tile.setState(TileState.LOCKED);
-                   tile.setValue(7);
-               }
-
-               tiles.add(tile);
-           }
-           this.tiles.add(tiles);
-        }
+        this.tiles = TileList.generateTiles();
     }
 
     public void start()
